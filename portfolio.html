@@ -1,0 +1,209 @@
+<title>Марсель Веселый</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one narrow reading column; projects as stacked rows, screenshot beside text on wide screens */
+:root {
+  --bg: #f3f5f4;
+  --surface: #ffffff;
+  --fg: #16201d;
+  --muted: #5b6b66;
+  --line: #d9e0dd;
+  --accent: #c2551f;
+  --accent-soft: #f6e4da;
+  --font-display: "Unbounded", "Manrope", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111715; --surface: #18201d; --fg: #e6ece9; --muted: #95a59f;
+    --line: #2a3531; --accent: #ef8a55; --accent-soft: #3a2519; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111715; --surface: #18201d; --fg: #e6ece9; --muted: #95a59f;
+  --line: #2a3531; --accent: #ef8a55; --accent-soft: #3a2519; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+.wrap { max-width: 880px; margin: 0 auto; display: grid; gap: 56px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(30px, 6vw, 48px); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-family: var(--font-mono); }
+h3 { font-size: 20px; font-weight: 500; }
+p { margin: 0; max-width: 65ch; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+header { display: grid; gap: 18px; }
+.role { font-size: 19px; color: var(--muted); max-width: 40ch; }
+.role strong { color: var(--fg); font-weight: 700; }
+.contacts { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
+.contacts span { color: var(--muted); }
+
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.fact { padding: 18px 16px 18px 0; display: grid; gap: 2px; }
+.fact + .fact { padding-left: 16px; border-left: 1px solid var(--line); }
+.fact b { font-family: var(--font-display); font-weight: 500; font-size: 26px; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+section { display: grid; gap: 20px; }
+.about { font-size: 17px; }
+
+.projects { display: grid; gap: 20px; }
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; }
+.project.no-img { grid-template-columns: 1fr; }
+.project .shot { background: var(--accent-soft); display: flex; align-items: center; justify-content: center; min-width: 0; }
+.project .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.project .shot.tall img { object-fit: contain; max-height: 340px; padding: 16px; }
+.project .body { padding: 24px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.meta { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: 0.02em; }
+.meta a { color: var(--accent); }
+.project ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 15px; }
+.project p { font-size: 15px; }
+.stack { display: flex; flex-wrap: wrap; gap: 6px; }
+.stack span { font-family: var(--font-mono); font-size: 12px; padding: 3px 8px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
+
+.strengths { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 32px; }
+.strength { display: grid; gap: 6px; }
+.strength b { font-size: 16px; }
+.strength p { font-size: 15px; color: var(--muted); }
+
+.skills { display: grid; grid-template-columns: max-content 1fr; gap: 10px 24px; font-size: 15px; }
+.skills dt { font-family: var(--font-mono); font-size: 13px; color: var(--muted); padding-top: 2px; }
+.skills dd { margin: 0; }
+
+footer { border-top: 1px solid var(--line); padding-top: 24px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; font-size: 15px; }
+.copy { font: inherit; font-size: 14px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.copy:hover { border-color: var(--accent); }
+
+@media (max-width: 720px) {
+  .project { grid-template-columns: 1fr; }
+  .project .shot img { max-height: 260px; }
+  .facts { grid-template-columns: repeat(2, 1fr); }
+  .fact:nth-child(3) { padding-left: 0; border-left: 0; }
+  .fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .strengths { grid-template-columns: 1fr; }
+  .skills { grid-template-columns: 1fr; gap: 2px; }
+  .skills dd { margin-bottom: 10px; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Марсель Веселый</h1>
+    <p class="role"><strong>Python-разработчик.</strong> Делаю инструменты для продавцов Uzum Market: аналитику, Telegram-ботов и расширения для браузера.</p>
+    <div class="contacts">
+      <a href="https://t.me/mrs_vesyoliy">Telegram @mrs_vesyoliy</a>
+      <a href="https://sellerdash.uz">sellerdash.uz</a>
+      <a href="https://github.com/marselveselayru-lab">GitHub</a>
+    </div>
+  </header>
+
+  <div class="facts" aria-label="Коротко в цифрах">
+    <div class="fact"><b>4</b><span>проекта, доведённых до релиза</span></div>
+    <div class="fact"><b>~130</b><span>автотестов в SellerDash</span></div>
+    <div class="fact"><b>30 с</b><span>интервал проверки слотов в TimeSlot</span></div>
+    <div class="fact"><b>RU · UZ</b><span>языки сайта SellerDash</span></div>
+  </div>
+
+  <section>
+    <h2>Обо мне</h2>
+    <p class="about">Сам веду продукт от идеи до работающего сервиса: код, сервер, Telegram-бот, сайт и приём оплаты. Почти все мои проекты сделаны для продавцов Uzum. Я смотрю, на какую ручную работу у них уходят часы, и автоматизирую её. С ИИ я быстро собираю первую версию, а потом проверяю её тестами и выкладываю на свой сервер.</p>
+  </section>
+
+  <section>
+    <h2>Проекты</h2>
+    <div class="projects">
+      <article class="project">
+        <div class="shot"><img src="images/sellerdash.png" alt="Дашборд SellerDash с выплатами и остатками" loading="lazy"></div>
+        <div class="body">
+          <h3>SellerDash</h3>
+          <div class="meta"><a href="https://sellerdash.uz">sellerdash.uz</a> · сервис по подписке</div>
+          <p>Продавец подключает магазин по API-ключу. Каждое утро ему приходит сводка в Telegram, а на сайте есть дашборд.</p>
+          <ul>
+            <li>Выплаты, остатки и продажи по всем магазинам, прогноз окончания товара</li>
+            <li>Поиск потерянных товаров: компенсация по правилам Uzum, претензия в Word и PDF</li>
+            <li>План поставок, рейтинг FBS, платное хранение, зависшие заказы</li>
+          </ul>
+          <div class="stack"><span>Python</span><span>FastAPI</span><span>pandas</span><span>Telegram Bot API</span><span>Uzum Seller API</span></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="shot tall"><img src="images/timeslot.png" alt="Окно расширения TimeSlot" loading="lazy"></div>
+        <div class="body">
+          <h3>TimeSlot</h3>
+          <div class="meta">Расширение Chrome</div>
+          <p>Слоты приёмки на складах Uzum разбирают за минуты. TimeSlot проверяет их каждые 30 секунд, бронирует подходящий и присылает уведомление в Telegram. Если освобождается более ранний день, поставка переносится на него. Расширение учитывает лимиты запросов и штрафы за перенос.</p>
+          <div class="stack"><span>JavaScript</span><span>Manifest V3</span><span>FastAPI</span></div>
+        </div>
+      </article>
+
+      <article class="project no-img">
+        <div class="body">
+          <h3>Плагин SellerDash</h3>
+          <div class="meta">Расширение Chrome</div>
+          <p>Пересылает в Telegram новые сообщения покупателей и отзывы из кабинета продавца Uzum, чтобы продавец быстрее отвечал.</p>
+          <div class="stack"><span>JavaScript</span><span>Telegram Bot API</span></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="shot"><img src="images/newyear.png" alt="Рабочий стол macOS со снегом и гирляндой" loading="lazy"></div>
+        <div class="body">
+          <h3>Новогодний Mac</h3>
+          <div class="meta"><a href="https://github.com/marselveselayru-lab/new-year-mac">github.com/…/new-year-mac</a> · открытый код</div>
+          <p>Снег, гирлянда, сугробы на Dock и Дед Мороз на тройке поверх всего рабочего стола macOS. Обои нарисованы кодом.</p>
+          <div class="stack"><span>Swift</span><span>AppKit</span><span>Core Animation</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Чем я полезен команде</h2>
+    <div class="strengths">
+      <div class="strength"><b>Довожу до рабочего результата</b><p>Собираю прототип с ИИ так, чтобы он запускался и не ломался на защите.</p></div>
+      <div class="strength"><b>Знаю Uzum изнутри</b><p>Seller API, склады, правила компенсаций и то, что мешает продавцам. Это помогает быстро найти реальную проблему.</p></div>
+      <div class="strength"><b>Работаю со всем стеком</b><p>Бэкенд, бот, сайт, деплой. Команде не придётся ждать, пока кто-то разберётся с сервером.</p></div>
+      <div class="strength"><b>Делаю для живых пользователей</b><p>Мои сервисы работают по подписке, это не демо.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Навыки</h2>
+    <dl class="skills">
+      <dt>Python</dt><dd>FastAPI, pandas, requests, python-docx, fpdf2, pytest</dd>
+      <dt>Боты и API</dt><dd>Telegram Bot API, REST API маркетплейсов</dd>
+      <dt>Фронтенд</dt><dd>HTML, CSS, JavaScript, расширения Chrome</dd>
+      <dt>macOS</dt><dd>Swift, AppKit, Core Animation</dd>
+      <dt>Серверы</dt><dd>Linux, systemd, nginx, деплой и бэкапы</dd>
+    </dl>
+  </section>
+
+  <footer>
+    <span>Telegram: <a href="https://t.me/mrs_vesyoliy">@mrs_vesyoliy</a> · Email: <span id="email">marsel.vesyoliy@icloud.com</span></span>
+    <button class="copy" id="copy" type="button">Скопировать email</button>
+  </footer>
+</div>
+
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var btn = this, text = document.getElementById('email').textContent;
+  function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Скопировать email'; }, 1800); }
+  function fallback() {
+    var r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done('Выделено, нажмите Ctrl+C');
+  }
+  try { navigator.clipboard.writeText(text).then(function () { done('Скопировано'); }, fallback); } catch (e) { fallback(); }
+});
+</script>
